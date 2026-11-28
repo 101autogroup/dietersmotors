@@ -1,6 +1,21 @@
 {
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "redirects": [
+    {
+      "source": "/booking.html",
+      "destination": "/schedule-service.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking",
+      "destination": "/schedule-service.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking/",
+      "destination": "/schedule-service.html",
+      "statusCode": 301
+    },
   {
    "source": "/automotive-diagnostics.html",
    "destination": "/car-diagnostics-oxnard",
