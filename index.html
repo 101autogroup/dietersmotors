@@ -227,6 +227,12 @@
      background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px); background-size:30px 30px}
   .hero-media .frame{position:relative; border-radius:8px; overflow:hidden; box-shadow:0 26px 60px rgba(21,23,28,.28)}
   .hero-media .frame img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:center; display:block}
+  .hero-media .frame .hero-video{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; background:#15171c}
+  .sound-btn{position:absolute; top:12px; right:12px; display:inline-flex; align-items:center; gap:7px; border:0; cursor:pointer;
+    background:rgba(21,23,28,.82); color:#fff; border-radius:999px; padding:9px 14px; min-height:40px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+  .sound-btn:hover,.sound-btn:focus-visible{background:var(--cognac)}
+  .sound-btn[aria-pressed="true"] .lbl{display:none}
   .sticker{position:absolute; left:14px; bottom:14px; background:var(--ink); color:#fff; border-radius:6px; padding:9px 13px; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
   .sticker b{color:var(--cognac); display:block; font-weight:500}
   @media(max-width:880px){
@@ -509,8 +515,14 @@
       <div class="block" aria-hidden="true"></div>
       <div class="grid-tex" aria-hidden="true"></div>
       <div class="frame">
-        <img src="images/dieters-mascot.jpg" alt="Dieter's Motors dachshund mascot in mechanic coveralls holding a wrench in front of the Oxnard shop with a BMW, Mercedes and Porsche" width="1320" height="990">
-        <div class="sticker"><span>Meet</span><b>Dieter — shop dog</b></div>
+        <video id="heroVideo" class="hero-video" muted loop playsinline preload="none"
+          poster="images/dieters-hero-poster.webp" width="1280" height="720"
+          data-src-sm="images/dieters-hero-480.mp4" data-src-lg="images/dieters-hero-720.mp4"
+          aria-label="Dieter's Motors commercial: our Oxnard mechanics bring neglected German cars back to life">
+        </video>
+        <button type="button" class="sound-btn" id="heroSound" aria-pressed="false" hidden>
+          <span class="ic" aria-hidden="true">🔊</span><span class="lbl">Tap for sound</span>
+        </button>
       </div>
     </div>
   </div>
@@ -800,6 +812,26 @@
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   // hero in immediately
   window.addEventListener('load',function(){var h=document.getElementById('hero'); if(h) h.classList.add('in');});
+</script>
+<script>
+/* Hero video: loads only after the page is done, picks a small file on phones,
+   skips autoplay for Save-Data / reduced-motion users (poster + sound button stays). */
+(function(){
+  var v=document.getElementById('heroVideo'), b=document.getElementById('heroSound');
+  if(!v) return;
+  var c=navigator.connection||{}, small=window.matchMedia('(max-width: 880px)').matches;
+  var calm=c.saveData||/2g/.test(c.effectiveType||'')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loaded=false;
+  function load(){ if(loaded) return; loaded=true; v.src=small?v.dataset.srcSm:v.dataset.srcLg; }
+  function start(){ load(); if(!calm){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } b.hidden=false; }
+  if(document.readyState==='complete') setTimeout(start,300); else window.addEventListener('load',function(){ setTimeout(start,300); });
+  b.addEventListener('click',function(){
+    load();
+    if(v.muted||v.paused){ v.muted=false; v.loop=false; v.currentTime=0; v.play(); b.setAttribute('aria-pressed','true'); b.querySelector('.ic').textContent='🔇'; }
+    else { v.muted=true; b.setAttribute('aria-pressed','false'); b.querySelector('.ic').textContent='🔊'; }
+  });
+  v.addEventListener('ended',function(){ v.muted=true; v.loop=true; v.play(); b.setAttribute('aria-pressed','false'); b.querySelector('.ic').textContent='🔊'; });
+})();
 </script>
 </body>
 </html>
