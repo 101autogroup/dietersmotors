@@ -1,6 +1,31 @@
 {
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "redirects": [
+  {
+   "source": "/cool-air-rebate-oxnard.html",
+   "destination": "/cool-air-rebate-oxnard",
+   "statusCode": 301
+  },
+  {
+   "source": "/es-reembolso-cool-air-rebate-oxnard.html",
+   "destination": "/es/reembolso-cool-air-rebate-oxnard",
+   "statusCode": 301
+  },
+  {
+   "source": "/cool-air-rebate",
+   "destination": "/cool-air-rebate-oxnard",
+   "statusCode": 301
+  },
+  {
+   "source": "/cool-air-rebate/",
+   "destination": "/cool-air-rebate-oxnard",
+   "statusCode": 301
+  },
+  {
+   "source": "/coolairrebate",
+   "destination": "/cool-air-rebate-oxnard",
+   "statusCode": 301
+  },
     {
       "source": "/booking.html",
       "destination": "/schedule-service.html",
@@ -483,6 +508,14 @@
   }
  ],
  "rewrites": [
+  {
+   "source": "/cool-air-rebate-oxnard",
+   "destination": "/cool-air-rebate-oxnard.html"
+  },
+  {
+   "source": "/es/reembolso-cool-air-rebate-oxnard",
+   "destination": "/es-reembolso-cool-air-rebate-oxnard.html"
+  },
   {
    "source": "/car-ac-repair-oxnard",
    "destination": "/car-ac-repair-oxnard.html"
